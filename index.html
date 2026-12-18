@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+=====================================================================
+ SHADOW STRIKE — Cybersecurity & CTF Knowledge Hub
+ Split into 3 files: index.html (markup), style.css (all styles),
+ app.js (data + rendering engine + 3D layer).
+=====================================================================
+-->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHADOW STRIKE — Cybersecurity &amp; CTF Knowledge Hub</title>
+<meta name="description" content="SHADOW STRIKE CTF team knowledge hub: web security, bug bounty, pwn, reverse engineering, crypto, forensics, OSINT. PLAN · HACK · WIN.">
+<meta name="theme-color" content="#08090B">
+<meta property="og:title" content="SHADOW STRIKE — Knowledge Hub">
+<meta property="og:description" content="PLAN · HACK · WIN. Structured cybersecurity and CTF learning library.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2308090B'/%3E%3Cpolygon points='50,6 89,28 89,72 50,94 11,72 11,28' fill='none' stroke='%23D6D6D6' stroke-width='6'/%3E%3Cpolygon points='55,24 36,55 48,55 43,78 65,45 52,45' fill='%23C8192E'/%3E%3C/svg%3E">
+
+<!-- ========================= CSS (external) ========================= -->
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body data-view="">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="ss-silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F4F4"/><stop offset=".5" stop-color="#9A9A9A"/><stop offset="1" stop-color="#D6D6D6"/></linearGradient></defs>
+  <symbol id="ss-logo" viewBox="0 0 100 100">
+    <polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="none" stroke="url(#ss-silver)" stroke-width="5" stroke-linejoin="round"/>
+    <polygon points="50,15 81,33 81,67 50,85 19,67 19,33" fill="none" stroke="#C8192E" stroke-width="1.6"/>
+    <polygon points="56,24 36,55 48,55 43,78 65,45 52,45" fill="#C8192E"/>
+  </symbol>
+</svg>
+
+<!-- ========================= MARKUP ========================= -->
+<div id="progress" aria-hidden="true"></div>
+<button class="skip" id="skip" type="button">Skip to content</button>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#/" aria-label="SHADOW STRIKE home"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ss-logo"/></svg><span>SHADOWSTRIKE<small>CTF TEAM</small></span></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="main" id="nav" aria-label="Primary">
+      <a href="#/library" data-nav="library">Library</a>
+      <a href="#/paths" data-nav="paths">Roadmaps</a>
+      <a href="#/tools" data-nav="tools">Tools</a>
+      <a href="#/platforms" data-nav="platforms">Platforms</a>
+      <a href="#/writeups" data-nav="writeups">Writeups</a>
+      <a href="#/cheatsheets" data-nav="cheatsheets">Cheatsheets</a>
+      <a href="#/about" data-nav="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"><noscript><p>This site needs JavaScript to render the library.</p></noscript></main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>SHADOW STRIKE</strong> · PLAN · HACK · WIN</p>
+    <p>Educational use only. Test only systems you own or have explicit written permission to test, and follow every program's rules. Press <kbd>/</kbd> or <kbd>Ctrl/⌘+K</kbd> to search.</p>
+    <p>External links were recalled by the authors and are not machine-verified. Pricing and availability on third-party platforms change; confirm on the official site.</p>
+  </div>
+</footer>
+
+<template id="t-hero">
+  <section class="hero wrap">
+    <div>
+      <p class="eyebrow">CTF TEAM · KNOWLEDGE HUB</p>
+      <h1>SHADOW<span>STRIKE</span></h1>
+      <p class="slogan">PLAN · HACK · WIN</p>
+      <p class="lead">A structured, searchable library for learning cyber security, bug bounty hunting and every major CTF discipline. Every article states its prerequisites, how the technique works, how to detect it, how to defend against it, and where to practise legally.</p>
+      <div class="cta"><a class="btn primary" href="#/library">EXPLORE RESOURCES</a><a class="btn" href="#/about">ABOUT THE TEAM</a></div>
+      <p class="stats" id="hero-stats"></p>
+    </div>
+    <div class="hero-art"><svg class="logo-big" viewBox="0 0 100 100" role="img" aria-label="SHADOW STRIKE logo"><use href="#ss-logo"/></svg></div>
+  </section>
+</template>
+
+<!-- ========================= JS (external) ========================= -->
+<script src="app.js"></script>
+</body>
+</html>
