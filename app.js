@@ -1083,15 +1083,127 @@ const PLATFORMS = [
 const ROADMAPS = [
   {
     id: "rm-beginner", title: "Beginner Cybersecurity Roadmap",
-    summary: "Foundations that every later roadmap assumes. Completing it gives you a base, not expertise.",
-    prereq: ["Curiosity and the habit of reading documentation", "A computer where you can run a Linux VM"],
-    res: ["http-fundamentals", "crypto-encoding-hashing", "tpl-writeup"],
+    summary: "From zero knowledge to a working cybersecurity foundation — understand the technology before attacking or defending it, then prove each skill with a practical lab instead of a certificate. This version is built so a complete beginner can go from Beginner to Intermediate using resources that are almost entirely free.",
+    prereq: ["Basic computer use (install software, manage files and folders)", "Willingness to read documentation and troubleshoot problems", "A computer with 8GB+ RAM (16GB recommended) and 40–60GB free space — no expensive hardware needed"],
+    res: ["http-fundamentals", "crypto-encoding-hashing", "cs-http-status", "tpl-writeup"],
+    budget: {
+      note: "The whole roadmap can be completed for ৳0. The only optional spend is a TryHackMe Premium month if you want every guided room instead of just the free ones — everything required to hit each milestone below has a free path.",
+      total: "Optional spend: ~৳0–1,500 total (TryHackMe Premium ≈ ৳1,200–1,500 for one month, entirely optional)"
+    },
     stages: [
-      { lvl: "Beginner", topics: ["Linux command line", "Networking basics (IP, DNS, TCP, HTTP)", "Python scripting basics"], goals: ["Navigate Linux comfortably", "Read a packet capture at a basic level"], labs: ["OverTheWire Bandit", "picoCTF practice gym"] },
-      { lvl: "Intermediate", topics: ["Web basics and the browser model", "Encoding, hashing, basic crypto", "Using Wireshark and a proxy"], goals: ["Explain a request end-to-end", "Solve beginner challenges in 3+ categories"], labs: ["TryHackMe introductory paths", "PortSwigger Academy: server-side topics"] },
-      { lvl: "Advanced", topics: ["Choose a specialty", "Join a CTF team and play live events", "Write your first writeup"], goals: ["Complete a live CTF and document it"], labs: ["CTFtime events suitable for beginners"] }
+      {
+        lvl: "Part 1 — Beginner Foundations: How Computers & Networks Work",
+        topics: [
+          "Computer fundamentals: hardware vs software, binary/hex, files, processes, virtualization",
+          "Operating system basics: kernel vs user space, users/groups, permissions, services, logs",
+          "Linux command line: navigation, file management, grep/find, pipes & redirection, SSH",
+          "Networking fundamentals: IP, DNS, TCP/UDP, OSI/TCP-IP model, ports, NAT, DHCP",
+          "Internet & web fundamentals: URLs, HTTP request/response, status codes, HTTPS basics",
+          "Basic Python scripting: variables, loops, functions, file I/O, JSON, exceptions",
+          "Intro to cybersecurity: CIA triad, authN vs authZ, threats/vulnerabilities/risks, MFA, phishing"
+        ],
+        goals: [
+          "Install a Linux VM and take/restore a snapshot independently",
+          "Navigate the filesystem, manage files and permissions without a GUI",
+          "Explain DNS resolution, the TCP three-way handshake, and TCP vs UDP",
+          "Trace what happens between entering a URL and the page rendering",
+          "Write 3+ independent Python scripts (file parsing, JSON, basic automation)",
+          "Explain the CIA triad and configure MFA on a real account"
+        ],
+        labs: [
+          "VirtualBox + Ubuntu VM setup, with a snapshot/restore test",
+          "OverTheWire Bandit, levels 0–15",
+          "TryHackMe — Pre Security path (free rooms)",
+          "Inspect a real HTTP request/response in browser DevTools, then repeat it with curl"
+        ],
+        resources: [
+          { name: "VirtualBox", url: "https://www.virtualbox.org/", cost: "Free", note: "Virtualization — run Linux without repartitioning your drive" },
+          { name: "Ubuntu Desktop", url: "https://ubuntu.com/download/desktop", cost: "Free", note: "Linux distro for the VM" },
+          { name: "OverTheWire — Bandit", url: "https://overthewire.org/wargames/bandit/", cost: "Free", note: "Linux command-line & SSH wargame" },
+          { name: "TryHackMe — Pre Security", url: "https://tryhackme.com/path/outline/presecurity", cost: "Free rooms · Premium optional (~৳1,200–1,500/mo)", note: "Guided computer, network and web fundamentals" },
+          { name: "Cisco Networking Academy", url: "https://www.netacad.com/", cost: "Free", note: "Structured networking course" },
+          { name: "MDN Web Docs", url: "https://developer.mozilla.org/en-US/docs/Web", cost: "Free", note: "How the Web Works, HTTP overview" },
+          { name: "Python — Official Tutorial", url: "https://docs.python.org/3/tutorial/", cost: "Free", note: "Core language reference" },
+          { name: "Linux Journey", url: "https://linuxjourney.com/", cost: "Free", note: "Short, structured Linux lessons" },
+          { name: "CISA — Secure Our World", url: "https://www.cisa.gov/secure-our-world", cost: "Free", note: "Plain-language security basics" }
+        ]
+      },
+      {
+        lvl: "Part 2 — Intermediate Foundations: How Systems Implement Security",
+        topics: [
+          "Web architecture: frontend/backend, REST APIs, JSON, same-origin policy, CORS",
+          "Authentication, sessions & access control: cookies, JWT, RBAC, least privilege",
+          "Encoding vs encryption vs hashing: Base64/URL encoding, symmetric/asymmetric crypto, salts, TLS basics",
+          "Linux administration: users/groups, sudo, services, systemd, logs, cron, firewalls, basic Bash",
+          "Windows fundamentals: users/groups, NTFS permissions, UAC, Event Viewer, PowerShell basics",
+          "Network traffic analysis with Wireshark: packets, capture vs display filters, following a TCP stream",
+          "Intercepting proxies & request tooling: Burp Suite Community, curl, Git",
+          "Basic security-testing methodology: scope, evidence, vulnerability vs false positive, reporting"
+        ],
+        goals: [
+          "Build/inspect a login system in a local demo app and trace session creation and logout",
+          "Explain cookie security attributes (HttpOnly, Secure, SameSite) and token- vs session-based auth",
+          "Calculate and compare SHA-256 hashes; explain why passwords need salted hashing, not plain hashing",
+          "Read authentication/system logs and write a basic Bash script",
+          "Capture your own traffic in Wireshark and identify DNS, TCP and HTTP packets",
+          "Intercept and modify a request in a deliberately vulnerable app using Burp Suite",
+          "Identify one access-control mistake in an authorized lab and write it up"
+        ],
+        labs: [
+          "PortSwigger Web Security Academy — authentication, sessions & access-control labs (free)",
+          "OWASP Juice Shop, self-hosted on your VM",
+          "Wireshark capture-and-analyze exercise on your own network traffic",
+          "TryHackMe — Windows Fundamentals + Linux rooms (free)"
+        ],
+        resources: [
+          { name: "PortSwigger Web Security Academy", url: "https://portswigger.net/web-security", cost: "Free", note: "The core web-security lab library for this stage" },
+          { name: "OWASP Juice Shop", url: "https://owasp.org/www-project-juice-shop/", cost: "Free, open source", note: "Deliberately vulnerable app, run locally" },
+          { name: "Burp Suite Community Edition", url: "https://portswigger.net/burp/communitydownload", cost: "Free", note: "Intercepting proxy" },
+          { name: "Wireshark", url: "https://www.wireshark.org/", cost: "Free", note: "Packet capture & analysis" },
+          { name: "OWASP Cheat Sheet Series", url: "https://cheatsheetseries.owasp.org/", cost: "Free", note: "Auth, session and authorization references" },
+          { name: "Microsoft Learn — Windows & PowerShell", url: "https://learn.microsoft.com/en-us/training/", cost: "Free", note: "Windows fundamentals" },
+          { name: "Git", url: "https://git-scm.com/doc", cost: "Free", note: "Track your lab notes and scripts" }
+        ]
+      },
+      {
+        lvl: "Part 3 — Advanced Foundations: Independent Investigation & Specialization Prep",
+        topics: [
+          "Full assessment methodology: scope, rules of engagement, asset inventory, risk, reporting",
+          "Root-cause vulnerability analysis: input validation, misconfig, access-control flaws, CVE/CVSS basics",
+          "Independent problem-solving: reading docs, hypothesis testing, log analysis, reproducing bugs",
+          "Survey of specializations: Web, Network, Forensics, Reverse Engineering, Cryptography, Malware Analysis, Cloud, OSINT, Blue Team, Penetration Testing",
+          "CTF participation across 2+ categories, with real writeups",
+          "Ethics, legal boundaries & responsible disclosure — authorization is always non-negotiable"
+        ],
+        goals: [
+          "Prepare a basic assessment plan (scope, assets, rules) for a fictional organization",
+          "Explain the root cause of a lab vulnerability, not just its symptom",
+          "Solve 5+ beginner CTF challenges across 2+ categories, at least 2 without a walkthrough",
+          "Produce 2 clear technical writeups and one full vulnerability report",
+          "Complete one independent, authorized assessment of a vulnerable app end-to-end",
+          "Pick one specialization and identify its prerequisites"
+        ],
+        labs: [
+          "picoCTF — General Skills, Web, Crypto, Forensics beginner challenges",
+          "Full independent assessment of a vulnerable training app (Juice Shop / crAPI), written up as a report",
+          "Browse CTFtime for a beginner-friendly live event to attempt"
+        ],
+        resources: [
+          { name: "picoCTF", url: "https://picoctf.org/", cost: "Free", note: "Beginner-oriented CTF with an always-open practice gym" },
+          { name: "CTFtime", url: "https://ctftime.org/", cost: "Free", note: "Find live, beginner-friendly CTF events" },
+          { name: "NIST SP 800-115", url: "https://csrc.nist.gov/pubs/sp/800/115/final", cost: "Free", note: "Security-testing methodology reference" },
+          { name: "CVE / FIRST CVSS", url: "https://www.cve.org/", cost: "Free", note: "Vulnerability identifiers & severity scoring" },
+          { name: "Markdown Guide", url: "https://www.markdownguide.org/", cost: "Free", note: "For clean, reproducible writeups" }
+        ]
+      }
     ],
-    milestones: ["Solved 10 beginner challenges across categories", "Wrote one real writeup of a challenge you solved"]
+    milestones: [
+      "Completed the Stage 1 project: documented a full computer-to-web communication, DNS through HTTP, with a Python log-parsing script",
+      "Completed the Stage 2 project: analyzed a deliberately vulnerable web app — architecture, auth, sessions, one validated finding, one report",
+      "Completed the Stage 3 project: an independent, authorized security assessment with a professional report you can defend without a walkthrough",
+      "Solved 10+ beginner challenges across 2+ categories and wrote at least 2 real writeups",
+      "Selected one specialization (e.g. Web Security, Network Security, Digital Forensics) and know its prerequisites"
+    ]
   },
   {
     id: "rm-web", title: "Web Security Roadmap",
@@ -1554,19 +1666,36 @@ function viewPaths(){
     if (rm.prereq && rm.prereq.length)
       d.append(el("div", { class: "box" }, el("h3", null, "Prerequisites"), el("ul", null, rm.prereq.map(p => el("li", null, p)))));
     if (rm.res && rm.res.length){
-      d.append(el("div", { class: "box" }, el("h3", null, "Resources"),
+      d.append(el("div", { class: "box" }, el("h3", null, "Related library articles"),
         el("ul", null, rm.res.map(id => {
           const r = RES_BY_ID[id];
           return el("li", null, r ? el("a", { href: "#/library/" + r.id }, r.title) : el("span", { class: "unv" }, id));
         }))));
     }
+    if (rm.budget)
+      d.append(el("div", { class: "box budget" },
+        el("h3", null, "Budget"),
+        el("p", null, rm.budget.note),
+        el("p", { class: "budget-total" }, rm.budget.total)));
     rm.stages.forEach(st => {
-      d.append(el("h3", null, st.lvl));
+      d.append(el("h3", { class: "part-h" }, st.lvl));
       d.append(el("ul", null, st.topics.map(t => el("li", null, t))));
       if (st.goals && st.goals.length)
         d.append(el("div", { class: "box" }, el("h3", null, "Goals"), el("ul", null, st.goals.map(g => el("li", null, g)))));
       if (st.labs && st.labs.length)
         d.append(el("div", { class: "box" }, el("h3", null, "Labs"), el("ul", null, st.labs.map(l => el("li", null, l)))));
+      if (st.resources && st.resources.length){
+        d.append(el("div", { class: "box res-box" },
+          el("h3", null, "Resources needed for this part"),
+          el("div", { class: "reslist" }, st.resources.map(r => {
+            const href = safeUrl(r.url);
+            return el("div", { class: "resrow" },
+              el("div", { class: "resname" },
+                href ? el("a", { href, target: "_blank", rel: "noopener noreferrer" }, r.name) : el("span", null, r.name),
+                r.note ? el("div", { class: "resnote" }, r.note) : null),
+              el("div", { class: "rescost" }, r.cost));
+          }))));
+      }
     });
     if (rm.milestones && rm.milestones.length)
       d.append(el("div", { class: "box" }, el("h3", null, "Milestones"), el("ul", null, rm.milestones.map(m => el("li", null, m)))));
