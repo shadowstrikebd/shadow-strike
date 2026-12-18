@@ -931,6 +931,66 @@ binwalk mystery.bin       # look for embedded files
 - A wrong or missing header in a CTF often means the header was **deliberately damaged**. Compare against the table and repair the first bytes.
 - Trailing data after a format's end marker can hide extra content; check it in a hex editor.
 `
+},
+{
+  id: "tpl-writeup",
+  title: "CTF Writeup Template",
+  cat: "misc", sub: "Methodology", diff: "Beginner", type: "Template", origin: "Original",
+  date: "2025-03-10",
+  tags: ["writeup", "template", "documentation", "methodology"],
+  desc: "A reusable structure for team writeups that teaches the method, not just the flag. Copy it and fill it in.",
+  objectives: ["Write a writeup others can learn from", "Separate observations from conclusions", "Avoid leaking active challenge solutions"],
+  prereqs: ["A solved challenge you may legitimately publish"],
+  related: ["bounty-read-scope"],
+  body: md`
+## Detailed explanation
+A good writeup records the *reasoning*, including dead ends, so a reader can reproduce the thinking on a different challenge. Only record real events: never invent results, rankings or competitions.
+
+## Template (copyable)
+~~~text
+# <Challenge name>
+
+Event: <CTF name and year> (real events only)
+Category: <web | pwn | reverse | crypto | forensics | osint | misc>
+Difficulty: <as rated by the organizers, or your estimate (say which)>
+Points/Solves: <if known>
+Author(s): <team member handles>
+Date: <YYYY-MM-DD>
+Provenance: <Original team content | Educational example>
+
+## Summary
+Two or three sentences: what the challenge is, the bug or idea, and the result.
+
+## Challenge description
+Quote or paraphrase the prompt and list the files or services provided.
+
+## Initial analysis
+What you observed first. Tools used and exact commands.
+
+## Dead ends
+What you tried that did not work and why. This is the most valuable part.
+
+## Technical analysis
+The underlying vulnerability or concept, explained so a newcomer can follow.
+
+## Solution
+Step-by-step reproduction with commands or code.
+
+## Flag / proof
+<redact the flag if the challenge is still live>
+
+## Lessons learned
+What generalizes to other challenges. Mitigations if this were a real system.
+
+## References
+Official documentation and sources only. Mark any you could not verify as UNVERIFIED.
+~~~
+
+## Publishing rules
+- Publish only after the event's rules allow it, and never share solutions to a running competition.
+- Do not include another team's work without permission and credit.
+- Do not publish real personal data discovered during OSINT or forensics challenges.
+`
 }
 ];
 
