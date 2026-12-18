@@ -333,7 +333,7 @@ const RESOURCES =[
   id: "http-fundamentals",
   title: "HTTP Fundamentals for Security Testing",
   cat: "web", sub: "Web Fundamentals", diff: "Beginner", type: "Guide", origin: "Original",
-  date: "2025-01-10", featured: true,
+  date: "2026-12-18", featured: true,
   tags: ["http", "headers", "methods", "cookies", "https"],
   desc: "How HTTP requests, responses, headers, methods and status codes work, and which parts matter when you test web applications.",
   objectives: ["Read a raw HTTP request and response", "Explain what HTTPS does and does not protect", "Identify client-controlled inputs in a request"],
@@ -404,7 +404,7 @@ Run OWASP Juice Shop locally and watch its traffic in DevTools, then in Burp Sui
   id: "sop-cors",
   title: "Same-Origin Policy and CORS",
   cat: "web", sub: "Web Fundamentals", diff: "Intermediate", type: "Guide", origin: "Original",
-  date: "2025-01-14",
+  date: "2026-12-18",
   tags: ["sop", "cors", "origin", "browser", "preflight"],
   desc: "What the browser actually enforces across origins, how CORS relaxes it, and the classic misconfigurations.",
   objectives: ["Define an origin", "Explain why CORS is not an authentication mechanism", "Recognize dangerous Access-Control-Allow-* combinations"],
@@ -467,7 +467,7 @@ Testing with curl and concluding "no CORS issue" (or the reverse); forgetting th
   id: "access-control-family",
   title: "Broken Access Control, IDOR, BOLA and BFLA — What Is the Difference?",
   cat: "web", sub: "Access Control", diff: "Intermediate", type: "Guide", origin: "Original",
-  date: "2025-01-20", featured: true,
+  date: "2026-12-18", featured: true,
   tags: ["idor", "bola", "bfla", "authorization", "privilege-escalation", "access-control"],
   desc: "Four terms that are constantly mixed up, defined precisely, with root causes, a test method and fixes.",
   objectives: ["Distinguish IDOR, BOLA, BFLA and broken access control", "Test object- and function-level authorization with two accounts", "Describe a robust server-side fix"],
@@ -537,7 +537,7 @@ PortSwigger Academy access-control labs, OWASP Juice Shop, and OWASP crAPI (an i
   id: "sql-injection",
   title: "SQL Injection: Mechanics, Variants and Prevention",
   cat: "web", sub: "Injection", diff: "Beginner", type: "Guide", origin: "Original",
-  date: "2025-01-27", featured: true,
+  date: "2026-12-18", featured: true,
   tags: ["sqli", "injection", "blind", "union", "parameterized-queries"],
   desc: "Why SQL injection happens, how in-band, blind and out-of-band variants differ, and why parameterized queries are the real fix.",
   objectives: ["Explain the root cause (code/data mixing)", "Name the main SQLi variants and how each leaks data", "Apply parameterized queries correctly"],
@@ -605,7 +605,7 @@ PortSwigger SQL injection labs, OWASP Juice Shop, DVWA and WebGoat, all intentio
   id: "xss-output-encoding",
   title: "Cross-Site Scripting and Contextual Output Encoding",
   cat: "web", sub: "Cross-Site Scripting", diff: "Intermediate", type: "Guide", origin: "Original",
-  date: "2025-02-03", featured: true,
+  date: "2026-12-18", featured: true,
   tags: ["xss", "dom", "csp", "encoding", "sinks", "reflected", "stored"],
   desc: "Reflected, stored and DOM-based XSS, why the output context decides the defence, and what CSP can and cannot do.",
   objectives: ["Classify reflected, stored and DOM XSS", "Pick the right encoding for each output context", "Identify dangerous DOM sinks and safe alternatives"],
@@ -668,7 +668,7 @@ PortSwigger XSS labs (reflected, stored, DOM and context-specific), OWASP Juice 
   id: "bounty-read-scope",
   title: "How to Read a Bug Bounty Scope",
   cat: "bounty", sub: "Scope & Rules", diff: "Beginner", type: "Guide", origin: "Original",
-  date: "2025-02-10", featured: true,
+  date: "2026-12-18", featured: true,
   tags: ["scope", "rules-of-engagement", "safe-harbor", "program-selection"],
   desc: "A practical method for reading a program policy so you never test out of scope, and a checklist to run before every session.",
   objectives: ["Separate in-scope assets, allowed vulnerability classes and prohibited actions", "Interpret wildcard scope correctly", "Keep a record of the policy you tested under"],
@@ -725,7 +725,7 @@ Practise reading real public policies **without testing them**, and extract the 
   id: "pwn-mitigations",
   title: "Binary Exploit Mitigations: NX, Canaries, ASLR, PIE and RELRO",
   cat: "pwn", sub: "Mitigations", diff: "Intermediate", type: "Guide", origin: "Original",
-  date: "2025-02-17", featured: true,
+  date: "2026-12-18", featured: true,
   tags: ["nx", "canary", "aslr", "pie", "relro", "checksec", "elf"],
   desc: "What each Linux binary protection stops, what remains possible, and how to read checksec output before planning anything.",
   objectives: ["Explain what each mitigation prevents", "Read checksec output", "Match a mitigation to the technique class it forces"],
@@ -784,7 +784,7 @@ The pwn.college modules on memory errors and exploit mitigations, and your own s
   id: "crypto-encoding-hashing",
   title: "Encoding vs Encryption vs Hashing",
   cat: "crypto", sub: "Encoding & Hashing", diff: "Beginner", type: "Guide", origin: "Original",
-  date: "2025-02-24",
+  date: "2026-12-18",
   tags: ["base64", "hash", "hmac", "encryption", "password-hashing"],
   desc: "Three things beginners confuse constantly: what each one is for, how to recognize them in a CTF, and what to use in real systems.",
   objectives: ["Distinguish reversible encoding, keyed encryption and one-way hashing", "Explain why password storage needs slow salted hashing", "Use a systematic approach to identify unknown encoded data"],
@@ -844,7 +844,7 @@ CryptoHack's introductory courses and picoCTF's cryptography challenges are desi
   id: "cs-http-status",
   title: "HTTP Status Codes Cheatsheet",
   cat: "web", sub: "Web Fundamentals", diff: "Beginner", type: "Cheatsheet", origin: "Educational example",
-  date: "2025-03-03",
+  date: "2026-12-18",
   tags: ["http", "status-codes", "reference"],
   desc: "The status codes you meet most often, with the security-relevant behaviour of each.",
   refs: [
@@ -893,7 +893,7 @@ CryptoHack's introductory courses and picoCTF's cryptography challenges are desi
   id: "cs-file-signatures",
   title: "Common File Signatures (Magic Bytes)",
   cat: "forensics", sub: "Disk & File Systems", diff: "Beginner", type: "Cheatsheet", origin: "Educational example",
-  date: "2025-03-05",
+  date: "2026-12-18",
   tags: ["magic-bytes", "file-signatures", "carving", "xxd", "file"],
   desc: "Header bytes for frequent formats, plus how to check them, for identifying disguised or damaged files.",
   refs: [
@@ -930,66 +930,6 @@ binwalk mystery.bin       # look for embedded files
 - OOXML documents, APKs and JARs are ZIP containers; list them with {{unzip -l}}.
 - A wrong or missing header in a CTF often means the header was **deliberately damaged**. Compare against the table and repair the first bytes.
 - Trailing data after a format's end marker can hide extra content; check it in a hex editor.
-`
-},
-{
-  id: "tpl-writeup",
-  title: "CTF Writeup Template",
-  cat: "misc", sub: "Methodology", diff: "Beginner", type: "Template", origin: "Original",
-  date: "2025-03-10",
-  tags: ["writeup", "template", "documentation", "methodology"],
-  desc: "A reusable structure for team writeups that teaches the method, not just the flag. Copy it and fill it in.",
-  objectives: ["Write a writeup others can learn from", "Separate observations from conclusions", "Avoid leaking active challenge solutions"],
-  prereqs: ["A solved challenge you may legitimately publish"],
-  related: ["bounty-read-scope"],
-  body: md`
-## Detailed explanation
-A good writeup records the *reasoning*, including dead ends, so a reader can reproduce the thinking on a different challenge. Only record real events: never invent results, rankings or competitions.
-
-## Template (copyable)
-~~~text
-# <Challenge name>
-
-Event: <CTF name and year> (real events only)
-Category: <web | pwn | reverse | crypto | forensics | osint | misc>
-Difficulty: <as rated by the organizers, or your estimate (say which)>
-Points/Solves: <if known>
-Author(s): <team member handles>
-Date: <YYYY-MM-DD>
-Provenance: <Original team content | Educational example>
-
-## Summary
-Two or three sentences: what the challenge is, the bug or idea, and the result.
-
-## Challenge description
-Quote or paraphrase the prompt and list the files or services provided.
-
-## Initial analysis
-What you observed first. Tools used and exact commands.
-
-## Dead ends
-What you tried that did not work and why. This is the most valuable part.
-
-## Technical analysis
-The underlying vulnerability or concept, explained so a newcomer can follow.
-
-## Solution
-Step-by-step reproduction with commands or code.
-
-## Flag / proof
-<redact the flag if the challenge is still live>
-
-## Lessons learned
-What generalizes to other challenges. Mitigations if this were a real system.
-
-## References
-Official documentation and sources only. Mark any you could not verify as UNVERIFIED.
-~~~
-
-## Publishing rules
-- Publish only after the event's rules allow it, and never share solutions to a running competition.
-- Do not include another team's work without permission and credit.
-- Do not publish real personal data discovered during OSINT or forensics challenges.
 `
 }
 ];
