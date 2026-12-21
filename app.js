@@ -1073,7 +1073,7 @@ const PLATFORMS = [
   P(10, "PentesterLab", "Web, code review", "Yes", PAID, "https://pentesterlab.com/", "Exercises and learning paths focused on web vulnerabilities."),
   P(11, "Root-Me", "Mixed: web, crypto, forensics, reversing", "Partly", "Largely free — check the site", "https://www.root-me.org/", "Large challenge platform with many categories and a community."),
   P(12, "CTFlearn", "Mixed CTF", "Yes", "Check the site", "https://ctflearn.com/", "Community-driven beginner CTF challenge site."),
-  P(13, "Hack The Box Academy", "Structured modules: web, network, AD", "Yes", PAID, "https://academy.hackthebox.com/", "Module-based training from Hack The Box; tiered access."),
+  P(13, "Hack The Box Academy", "Structured modules: web, network, AD", "Yes", PAID, "https://referral.hackthebox.com/mzX9uJ6", "Module-based training from Hack The Box; tiered access."),
   P(14, "CyberDefenders", "Blue team, DFIR", "Partly", PAID, "https://cyberdefenders.org/", "Defensive challenges: forensics, threat hunting and SOC scenarios."),
   P(15, "Blue Team Labs Online", "Blue team, DFIR", "Partly", PAID, "https://blueteamlabs.online/", "Defensive investigation labs and challenges."),
   P(16, "Malware-Traffic-Analysis.net", "Network forensics, PCAP", "Partly", "Free", "https://www.malware-traffic-analysis.net/", "Packet captures and exercises for analysing malicious traffic. Handle samples in an isolated VM."),
@@ -1207,15 +1207,151 @@ const ROADMAPS = [
   },
   {
     id: "rm-web", title: "Web Security Roadmap",
-    summary: "From protocol fundamentals to the OWASP-class vulnerabilities, with an emphasis on understanding root causes.",
-    prereq: ["Beginner roadmap or equivalent", "Basic HTML/JavaScript and one server-side language"],
-    res: ["http-fundamentals", "sop-cors", "sql-injection", "xss-output-encoding", "access-control-family"],
-    stages: [
-      { lvl: "Beginner", topics: ["HTTP, cookies, sessions", "SQL injection", "Cross-site scripting"], goals: ["Explain each bug's root cause and its fix"], labs: ["PortSwigger Academy: SQLi and XSS", "OWASP Juice Shop"] },
-      { lvl: "Intermediate", topics: ["Access control (IDOR/BOLA/BFLA)", "Authentication and session flaws", "SSRF, file upload, path traversal"], goals: ["Test authorization with two accounts", "Review a small app's code for injection"], labs: ["PortSwigger Academy: access control, auth, SSRF"] },
-      { lvl: "Advanced", topics: ["Race conditions, request smuggling, cache attacks", "OAuth and JWT flaws", "Client-side attacks"], goals: ["Chain small weaknesses into impact (in labs)"], labs: ["PortSwigger Academy advanced topics"] }
+    summary: "Zero to advanced, research-oriented web application security — not just tool usage or reproducing known demos. Philosophy: understand the technology → understand its security boundaries → identify trust assumptions → discover weaknesses → validate impact → find the root cause → fix it → verify the fix. Three parts, ~830–1,260 focused hours total (9 months–1.3 years at 20 hrs/week) — completing Part 1 and Part 2 alone already makes you a practically capable web security tester.",
+    prereq: [
+      "Finish (or already know the material in) the Beginner Cybersecurity Roadmap above — this roadmap assumes you're comfortable with Linux basics, networking and core HTTP concepts",
+      "Basic computer/OS usage and the ability to install applications and manage files",
+      "Basic command-line navigation",
+      "Familiarity with one programming language is helpful, but not mandatory to start",
+      "Ability to read technical documentation in English, and willingness to investigate unfamiliar technical behavior",
+      "Recommended free setup: VS Code, Firefox Developer Edition, Burp Suite Community, Docker, Git — do not buy a VPS, domain, premium proxy or paid scanner for Part 1 or Part 2"
     ],
-    milestones: ["Completed a full Academy topic family", "Fixed a vulnerable sample app you wrote yourself"]
+    res: ["http-fundamentals", "sop-cors", "sql-injection", "xss-output-encoding", "access-control-family"],
+    budget: {
+      note: "PortSwigger Web Security Academy, OWASP (Juice Shop, WebGoat, crAPI, WSTG, ASVS), MDN and official framework docs cover the entire required curriculum for free. TryHackMe and Hack The Box are included throughout as the platforms most people actually practice on — their free tiers are enough to follow this roadmap, and their paid tiers (plus PentesterLab/Burp Pro in Part 3) are optional extras for extra guided content, not requirements.",
+      total: "Optional add-ons if you want them: TryHackMe Premium ≈ $10/mo (≈৳1,220), Hack The Box VIP/Academy ≈ $14–20/mo (≈৳1,700–2,440), PentesterLab PRO ≈ $19.99/mo (≈৳2,439) or ≈$199.99/yr (≈৳24,399), Burp Suite Professional — price varies. None are required; pick at most one at a time if you want extra guided practice beyond the free resources listed in each part below."
+    },
+    stages: [
+      {
+        lvl: "Part 1 — Web Security Foundations (180–260 hrs)",
+        topics: [
+          "Internet, networking & HTTP: client-server model, DNS, TCP/UDP, proxies/CDNs, HTTP methods/headers/status codes, HTTP/1.1–2–3, TLS basics",
+          "Cookies, sessions & browser boundaries: SOP vs CORS, CSP/CORP/COOP/COEP, HSTS, cookie attributes, browser storage",
+          "Frontend technologies: HTML/CSS contexts, JavaScript fundamentals (scope, prototypes, async), DOM, Fetch/XHR, postMessage, WebSockets",
+          "Backend & architecture: Node.js/Express request lifecycle, SQL & NoSQL databases and parameterization, REST/GraphQL, microservices, serverless",
+          "Security principles: CIA triad, authN vs authZ, least privilege, defense in depth, trust boundaries, threat modeling, OWASP Top 10",
+          "Tooling: Burp Suite (proxy, Repeater, Intruder, Decoder), browser DevTools, curl, ZAP, ffuf, Nmap, Postman, Git",
+          "Introductory vulnerability classes: injection concepts, auth/access-control basics, information disclosure & misconfiguration",
+          "Practice apps: OWASP Juice Shop, WebGoat, PortSwigger Essential Skills",
+          "Capstone: build your own small app (auth, roles, REST API, DB) and run a first security review on it"
+        ],
+        goals: [
+          "Explain the full journey from typing a URL to receiving a rendered page, including DNS, TCP, TLS and HTTP",
+          "Explain SOP vs CORS and what a browser does and does not enforce",
+          "Read and trace unfamiliar frontend and backend code, including how user input reaches a database query",
+          "Use Burp Repeater and browser DevTools independently to capture, modify and reproduce a request",
+          "Build a working app with registration, login, roles, a REST API and a database — then find and fix 5+ weaknesses in it"
+        ],
+        labs: [
+          "PortSwigger Essential Skills + introductory Academy topics",
+          "OWASP Juice Shop and WebGoat, deployed locally",
+          "Capture and analyze 30+ real HTTP requests in Burp",
+          "Build the Part 1 capstone app (Node/Express + Postgres or similar) and self-review it"
+        ],
+        resources: [
+          { name: "Visual Studio Code", url: "https://code.visualstudio.com/", cost: "Free", note: "Code editing and debugging" },
+          { name: "Firefox Developer Edition", url: "https://www.mozilla.org/firefox/developer/", cost: "Free", note: "Browser DevTools & web debugging" },
+          { name: "Burp Suite Community Edition", url: "https://portswigger.net/burp/communitydownload", cost: "Free", note: "HTTP interception & manual testing" },
+          { name: "Docker", url: "https://docs.docker.com/", cost: "Free options", note: "Run vulnerable apps locally" },
+          { name: "Git", url: "https://git-scm.com/doc", cost: "Free", note: "Version control & source review" },
+          { name: "MDN Web Docs", url: "https://developer.mozilla.org/en-US/docs/Web", cost: "Free", note: "HTTP, HTML, CSS, JS, DOM reference" },
+          { name: "Node.js + Express", url: "https://expressjs.com/", cost: "Free", note: "Backend practice stack for the capstone" },
+          { name: "PortSwigger Web Security Academy", url: "https://portswigger.net/web-security", cost: "Free", note: "Essential Skills + introductory labs" },
+          { name: "OWASP Juice Shop", url: "https://owasp.org/www-project-juice-shop/", cost: "Free, open source", note: "Practice app across frontend/backend/API bugs" },
+          { name: "OWASP WebGoat", url: "https://owasp.org/www-project-webgoat/", cost: "Free, open source", note: "Guided lessons with remediation" },
+          { name: "TryHackMe — Cyber Security 101 path", url: "https://tryhackme.com/path/outline/cybersecurity101", cost: "Free rooms · Premium optional (~$10/mo ≈ ৳1,220)", note: "Guided, beginner-friendly computer/network/web-fundamentals path — pairs well with PortSwigger Essential Skills" }
+        ]
+      },
+      {
+        lvl: "Part 2 — Practical Web Vulnerability Discovery (300–450 hrs)",
+        topics: [
+          "Methodology: attack-surface mapping, endpoint/parameter discovery, manual testing baselines, scanner limitations",
+          "Injection family: SQL injection (error/UNION/blind/time-based), NoSQL injection, XSS (reflected/stored/DOM), command injection, SSTI",
+          "Server-side vulnerabilities: SSRF, XXE, path traversal & LFI/RFI, file upload flaws, insecure deserialization, open redirect, host-header & CRLF injection",
+          "Authentication & sessions: password storage, MFA, session lifecycle, OAuth 2.0 + PKCE, OpenID Connect, JWT structure and verification",
+          "Authorization, IDOR & business logic: RBAC/ABAC, IDOR, BOLA, BFLA, multi-tenant isolation, workflow/business-rule abuse",
+          "API security: REST API testing, GraphQL (introspection, depth/complexity), WebSocket security (CSWSH), webhook signature verification",
+          "Client-side security: DOM-based vulnerabilities, prototype pollution, postMessage validation, React/Angular/Vue security considerations",
+          "Professional practice: vulnerability reporting, secure code review (Semgrep, CodeQL), remediation and retesting",
+          "Capstone: a full independent assessment of an unfamiliar vulnerable app — mapping, auth/authz testing, API review, evidence, root cause, fixes, retest"
+        ],
+        goals: [
+          "Complete 80%+ of the relevant PortSwigger Apprentice and Practitioner labs across the core vulnerability families without reading solutions first",
+          "Using two separate test accounts, demonstrate correct resource isolation and find a missing object/function/property-level authorization check",
+          "Assess a REST and a GraphQL API end-to-end: endpoints, auth, authorization, input validation, rate limiting",
+          "Write 5 reproducible vulnerability reports with root cause, impact and remediation, then verify the fixes",
+          "Produce one full independent assessment report of an unfamiliar app: scope, architecture, findings, risk, remediation, retest"
+        ],
+        labs: [
+          "PortSwigger Web Security Academy — SQLi, XSS, SSRF, auth, access control, API, business logic, deserialization labs",
+          "OWASP crAPI for API/microservice-specific vulnerabilities",
+          "OWASP Juice Shop access-control and business-logic challenges",
+          "Part 2 capstone: independent assessment + professional report of a vulnerable app you haven't seen before"
+        ],
+        resources: [
+          { name: "PortSwigger Web Security Academy", url: "https://portswigger.net/web-security", cost: "Free", note: "Core vulnerability-family labs (registration needed for lab tracking)" },
+          { name: "OWASP crAPI", url: "https://github.com/OWASP/crAPI", cost: "Free, open source", note: "API & microservice vulnerabilities" },
+          { name: "OWASP WSTG / ASVS / API Security Top 10", url: "https://owasp.org/www-project-web-security-testing-guide/", cost: "Free", note: "Testing methodology & verification standards" },
+          { name: "OWASP ZAP", url: "https://www.zaproxy.org/", cost: "Free", note: "Automated + manual scanning, cross-check your manual findings" },
+          { name: "ffuf", url: "https://github.com/ffuf/ffuf", cost: "Free", note: "Authorized content discovery" },
+          { name: "Postman", url: "https://www.postman.com/", cost: "Free tier", note: "API client for manual testing" },
+          { name: "Semgrep", url: "https://semgrep.dev/docs/", cost: "Free (Community)", note: "Static code review for the remediation module" },
+          { name: "HackerOne Hacktivity", url: "https://hackerone.com/hacktivity", cost: "Free", note: "Real public report examples for the reporting module" },
+          { name: "TryHackMe — Web Application Pentesting path", url: "https://tryhackme.com/path/outline/webapppentesting", cost: "Free rooms · Premium optional (~$10/mo ≈ ৳1,220)", note: "Guided rooms covering the same vulnerability families as this part" },
+          { name: "Hack The Box — Starting Point & Academy", url: "https://referral.hackthebox.com/mzX9uJ6", cost: "Free tier · VIP/Academy optional (~$14–20/mo ≈ ৳1,700–2,440)", note: "Realistic boxes and structured web-exploitation modules — good for testing yourself beyond guided labs" },
+          { name: "HTB Academy — path #17", url: "https://academy.hackthebox.com/app/paths/17", cost: "Free intro modules · paid modules/subscription for the rest (~$14–20/mo ≈ ৳1,700–2,440)", note: "Structured, guided web-exploitation path matching this part's vulnerability families" }
+        ]
+      },
+      {
+        lvl: "Part 3 — Advanced Web Security Research (350–550 hrs · advanced)",
+        topics: [
+          "Advanced HTTP & protocols: request smuggling/desynchronization, web cache poisoning & deception, HTTP/3 and QUIC",
+          "Advanced auth research: OAuth/OIDC threat modeling, advanced JWT/JOSE issues, cross-service and multi-tenant authorization",
+          "Race conditions & complex business logic: TOCTOU, distributed workflow invariants, state-machine abuse",
+          "Advanced server-side research: SSRF with parser/DNS edge cases, parser-differential deserialization, document/file-processing pipelines",
+          "Distributed & cloud-integrated apps: microservices trust boundaries, serverless security, cloud IAM/storage/network integration",
+          "Advanced frontend/browser security: site isolation, Trusted Types, WebAssembly security, browser extension security",
+          "AI-integrated application security: LLM app architecture, prompt injection, RAG security, MCP/multi-agent tool security",
+          "Research skills: static analysis (Semgrep/CodeQL) and fuzzing, dependency/supply-chain security, reproducing published research",
+          "Independent vulnerability research project, published as a technical research note",
+          "Optional specialization tracks: browser engine security, WebAssembly internals, advanced HTTP research, cloud security, LLM/MCP security — pursued by interest, not required of everyone"
+        ],
+        goals: [
+          "Explain how request smuggling, cache poisoning and parser differentials arise from components disagreeing about message boundaries",
+          "Threat-model an OAuth/OIDC integration and a multi-tenant authorization design, and find incorrect trust assumptions in a lab",
+          "Produce a security architecture review of a small multi-service (or serverless/cloud-integrated) application you build yourself",
+          "Identify prompt-injection risk in an LLM-integrated app and design independent authorization controls around its tools",
+          "Complete one independent research project end-to-end: hypothesis, reproduction environment, root cause, impact, remediation, written up as a research note",
+          "Pass a final unfamiliar-application exam: map it, test auth/authz/API/client-side, find real weaknesses, write evidence-backed findings with fixes, and retest — with no category hints given beforehand"
+        ],
+        labs: [
+          "Advanced PortSwigger Academy labs: request smuggling, cache poisoning/deception, OAuth, JWT, race conditions",
+          "Build a small multi-service or serverless demo app and review its trust boundaries",
+          "Build a local LLM/RAG or MCP-connected mock app and assess prompt-injection and tool-authorization risk",
+          "One independent research project reproducing or extending a published finding"
+        ],
+        resources: [
+          { name: "PortSwigger Research + advanced Academy labs", url: "https://portswigger.net/research", cost: "Free", note: "Smuggling, cache attacks, OAuth, JWT, race conditions" },
+          { name: "OWASP GenAI Security Project / LLM Top 10", url: "https://owasp.org/www-project-top-10-for-large-language-model-applications/", cost: "Free", note: "Prompt injection, RAG and agent/tool security" },
+          { name: "Google Project Zero Blog", url: "https://googleprojectzero.blogspot.com/", cost: "Free", note: "Published research to study and reproduce" },
+          { name: "arXiv — Computer Security", url: "https://arxiv.org/list/cs.CR/recent", cost: "Free", note: "Academic research papers" },
+          { name: "CodeQL", url: "https://codeql.github.com/docs/", cost: "Free", note: "Deeper static analysis for source-code research" },
+          { name: "AWS / Microsoft / Google cloud security docs", url: "https://aws.amazon.com/architecture/security-identity-compliance/", cost: "Free", note: "Cloud-integrated application security" },
+          { name: "PentesterLab PRO", url: "https://pentesterlab.com/pro", cost: "Optional — ≈$19.99/mo (≈৳2,439) or ≈$199.99/yr (≈৳24,399)", note: "Useful extra CVE-based exercises; not required — free alternative is PortSwigger + OWASP" },
+          { name: "Burp Suite Professional", url: "https://portswigger.net/burp/pro", cost: "Optional — price varies", note: "Only worth it once Community Edition is a genuine workflow bottleneck" },
+          { name: "HTB Academy — path #405", url: "https://academy.hackthebox.com/app/paths/405", cost: "Free intro modules · paid modules/subscription for the rest (~$14–20/mo ≈ ৳1,700–2,440)", note: "Advanced, exam-assessed path matching this part's research-level depth" },
+          { name: "TryHackMe — Web Application Red Teaming path", url: "https://tryhackme.com/path/outline/webappredteaming", cost: "Free rooms · Premium optional (~$10/mo ≈ ৳1,220)", note: "Realistic, less-guided rooms for chaining findings into impact at an advanced level" }
+        ]
+      }
+    ],
+    milestones: [
+      "Part 1 capstone: built and self-assessed your own app (auth, roles, REST API, DB) and fixed 5+ deliberately introduced weaknesses",
+      "Part 2 capstone: completed an independent assessment of an unfamiliar vulnerable app with a full professional report (scope, findings, root cause, risk, remediation, retest)",
+      "Completed 80%+ of the core PortSwigger Apprentice/Practitioner labs without walkthroughs, across injection, XSS, access control, auth, SSRF and API families",
+      "Wrote 5+ reproducible vulnerability reports and verified their fixes",
+      "Part 3: completed one independent vulnerability-research project, published as a technical research note",
+      "Passed a final unfamiliar-application exam with no vulnerability categories disclosed beforehand — proof of investigation ability, not memorized lab titles"
+    ]
   },
   {
     id: "rm-bounty", title: "Bug Bounty Hunter Roadmap",
@@ -1223,9 +1359,9 @@ const ROADMAPS = [
     prereq: ["Web Security Roadmap (beginner and intermediate stages)", "Strong reading discipline for policies"],
     res: ["bounty-read-scope", "access-control-family", "tpl-writeup"],
     stages: [
-      { lvl: "Beginner", topics: ["Reading scope and rules of engagement", "Setting up a proxy and a research journal", "Writing clear, minimal reproduction steps"], goals: ["Test only in-scope assets, every time"], labs: ["PortSwigger Academy access-control labs", "Your own local test apps"] },
-      { lvl: "Intermediate", topics: ["Recon workflow and attack-surface mapping", "Manual testing checklist", "Validating impact before reporting"], goals: ["Produce a high-quality report for a lab finding"], labs: ["OWASP crAPI", "OWASP Juice Shop"] },
-      { lvl: "Advanced", topics: ["Automation that respects program rules", "Duplicate handling and triage communication", "Chaining bugs into real impact (in labs)"], goals: ["Understand how triage teams rate severity"], labs: ["Self-built multi-service test app"] }
+      { lvl: "Beginner", topics: ["Reading scope and rules of engagement", "Setting up a proxy and a research journal", "Writing clear, minimal reproduction steps"], goals: ["Test only in-scope assets, every time"], labs: ["PortSwigger Academy access-control labs", "Your own local test apps", "TryHackMe — Jr Penetration Tester path (free rooms)"] },
+      { lvl: "Intermediate", topics: ["Recon workflow and attack-surface mapping", "Manual testing checklist", "Validating impact before reporting"], goals: ["Produce a high-quality report for a lab finding"], labs: ["OWASP crAPI", "OWASP Juice Shop", "Hack The Box — Starting Point (free tier) for recon/exploitation practice"] },
+      { lvl: "Advanced", topics: ["Automation that respects program rules", "Duplicate handling and triage communication", "Chaining bugs into real impact (in labs)"], goals: ["Understand how triage teams rate severity"], labs: ["Self-built multi-service test app", "HackerOne Hacktivity and public disclosed reports for real-world patterns"] }
     ],
     milestones: ["Wrote a real report template", "Practised a full recon-to-report loop on a lab target"]
   },
@@ -1235,9 +1371,9 @@ const ROADMAPS = [
     prereq: ["Basic C and Linux command line", "Comfort debugging with GDB"],
     res: ["pwn-mitigations"],
     stages: [
-      { lvl: "Beginner", topics: ["x86-64 architecture and calling conventions", "Stack layout and registers", "GDB + pwndbg/GEF workflow"], goals: ["Set a breakpoint and read a crash"], labs: ["pwn.college introductory modules"] },
-      { lvl: "Intermediate", topics: ["Stack buffer overflows", "checksec and mitigations", "Format string bugs"], goals: ["Find an offset with a cyclic pattern"], labs: ["pwn.college memory-error modules"] },
-      { lvl: "Advanced", topics: ["Return-oriented programming", "Info leaks and ASLR bypass", "Heap basics"], goals: ["Build a working ROP chain in a lab"], labs: ["pwn.college advanced modules"] }
+      { lvl: "Beginner", topics: ["x86-64 architecture and calling conventions", "Stack layout and registers", "GDB + pwndbg/GEF workflow"], goals: ["Set a breakpoint and read a crash"], labs: ["pwn.college introductory modules", "TryHackMe — Binary Exploitation / Buffer Overflow rooms (free)"] },
+      { lvl: "Intermediate", topics: ["Stack buffer overflows", "checksec and mitigations", "Format string bugs"], goals: ["Find an offset with a cyclic pattern"], labs: ["pwn.college memory-error modules", "Hack The Box — Starting Point & easy pwn machines (free tier)"] },
+      { lvl: "Advanced", topics: ["Return-oriented programming", "Info leaks and ASLR bypass", "Heap basics"], goals: ["Build a working ROP chain in a lab"], labs: ["pwn.college advanced modules", "HTB Academy — Intro to Binary Exploitation module (optional, paid)"] }
     ],
     milestones: ["Compiled and exploited your own vulnerable C program"]
   },
@@ -1247,9 +1383,9 @@ const ROADMAPS = [
     prereq: ["Basic C and assembly reading"],
     res: [],
     stages: [
-      { lvl: "Beginner", topics: ["Assembly basics", "ELF/PE file formats", "Static analysis with Ghidra"], goals: ["Open a binary and identify main"], labs: ["Your own small compiled programs"] },
-      { lvl: "Intermediate", topics: ["Dynamic analysis and debugging", "Obfuscation awareness"], goals: ["Combine static and dynamic analysis on a lab binary"], labs: ["Malware-Traffic-Analysis.net PCAP exercises"] },
-      { lvl: "Advanced", topics: ["Anti-analysis awareness", "Intro to Android reverse engineering"], goals: ["Document a full analysis of a self-built binary"], labs: ["Self-built lab binaries"] }
+      { lvl: "Beginner", topics: ["Assembly basics", "ELF/PE file formats", "Static analysis with Ghidra"], goals: ["Open a binary and identify main"], labs: ["Your own small compiled programs", "TryHackMe — Reversing ELF / Intro to RE rooms (free)"] },
+      { lvl: "Intermediate", topics: ["Dynamic analysis and debugging", "Obfuscation awareness"], goals: ["Combine static and dynamic analysis on a lab binary"], labs: ["Malware-Traffic-Analysis.net PCAP exercises", "Hack The Box — reversing challenges (free tier)"] },
+      { lvl: "Advanced", topics: ["Anti-analysis awareness", "Intro to Android reverse engineering"], goals: ["Document a full analysis of a self-built binary"], labs: ["Self-built lab binaries", "HTB Academy — Reverse Engineering modules (optional, paid)"] }
     ],
     milestones: ["Wrote a static-plus-dynamic analysis of your own binary"]
   },
@@ -1259,8 +1395,8 @@ const ROADMAPS = [
     prereq: ["Basic Python", "Comfort with modular arithmetic"],
     res: ["crypto-encoding-hashing"],
     stages: [
-      { lvl: "Beginner", topics: ["Modular arithmetic and number theory", "Encoding vs encryption vs hashing", "Classical ciphers (Caesar, Vigenere, XOR)"], goals: ["Recognise common encodings by inspection"], labs: ["CryptoHack introductory challenges", "picoCTF cryptography challenges"] },
-      { lvl: "Intermediate", topics: ["RSA mechanics and common weak-key cases", "Hashing, HMAC and signatures"], goals: ["Explain when a small exponent is and is not a weakness"], labs: ["CryptoHack RSA challenges"] },
+      { lvl: "Beginner", topics: ["Modular arithmetic and number theory", "Encoding vs encryption vs hashing", "Classical ciphers (Caesar, Vigenere, XOR)"], goals: ["Recognise common encodings by inspection"], labs: ["CryptoHack introductory challenges", "picoCTF cryptography challenges", "TryHackMe — Cryptography Basics room (free)"] },
+      { lvl: "Intermediate", topics: ["RSA mechanics and common weak-key cases", "Hashing, HMAC and signatures"], goals: ["Explain when a small exponent is and is not a weakness"], labs: ["CryptoHack RSA challenges", "Hack The Box — crypto-category challenges (free tier)"] },
       { lvl: "Advanced", topics: ["Implementation mistakes", "Block cipher modes and pitfalls"], goals: ["Identify a mistake from the given parameters alone"], labs: ["Cryptopals challenges"] }
     ],
     milestones: ["Completed a full CryptoHack introductory course"]
